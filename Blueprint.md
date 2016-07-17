@@ -1,0 +1,30 @@
+# Blueprint
+
+## Summary
+
+Currently, CephFS can migrate directories to balance metadata load. The policies for when, where, and how much to migrate a are hard coded into the metadata balancing module. Mantle is a programmable metadata balancer built into the MDS. The idea is to protect the mechanisms for balancing load (migration, replication, fragmentation) but stub out the balancing policies using Lua.
+
+## Owners
+
+Michael Sevilla (mikesevilla3@gmail.com)
+Name
+Name
+
+## Interested Parties
+
+Name (Affiliation)
+Name (Affiliation)
+Name (Affiliation)
+
+## Current Status
+
+Sits alongside the current implementation (enabled with a string in `ceph.conf`). There is a branch that has Mantle re-based on jewel called [cls-lua-mantle-jewel](https://github.com/michaelsevilla/ceph/tree/cls-lua-mantle-jewel).
+
+## Detailed Description
+
+There are 4 components:
+
+    1. Add Lua hooks into MDS
+    2. Version of metadata balancer in MDSMap
+    3. MDS reads balances from RADOS
+    
