@@ -6,25 +6,25 @@ Currently, CephFS can migrate directories to balance metadata load. The policies
 
 ## Owners
 
-Michael Sevilla (mikesevilla3@gmail.com)
-Name
-Name
+- Michael Sevilla (mikesevilla3@gmail.com)
+- Name
+- Name
 
 ## Interested Parties
 
-Name (Affiliation)
-Name (Affiliation)
-Name (Affiliation)
+- Name (Affiliation)
+- Name (Affiliation)
+- Name (Affiliation)
 
 ## Current Status
 
-Sits alongside the current implementation (enabled with a string in `ceph.conf`). There is a branch that has Mantle re-based on jewel called [cls-lua-mantle-jewel](https://github.com/michaelsevilla/ceph/tree/cls-lua-mantle-jewel).
+Sits alongside the current implementation and it's enabled with a string in `ceph.conf`. There is a branch that has Mantle re-based on jewel called [cls-lua-mantle-jewel](https://github.com/michaelsevilla/ceph/tree/cls-lua-mantle-jewel).
 
 ## Detailed Description
 
 There are 4 components:
 
-    1. Add Lua hooks into MDS
-    2. Version of metadata balancer in MDSMap
-    3. MDS reads balances from RADOS
-    
+1. add hooks into MDS
+2. version of metadata balancer in MDSMap
+3. MDS reads balancers from RADOS
+
