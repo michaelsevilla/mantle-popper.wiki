@@ -28,3 +28,9 @@ There are 4 components:
 2. version of metadata balancer in MDSMap
 3. MDS reads balancers from RADOS
 
+testing
+
+What is disable
+
+kernel client creates
+
