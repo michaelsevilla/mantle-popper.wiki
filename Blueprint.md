@@ -24,7 +24,7 @@ Sits alongside the current implementation and it's enabled with a string in `cep
 
 There are 4 components:
 
-1. add hooks into MDS
+1. add hooks into MDS: push back and forth by `pushnumber` into a dictionary
 2. version of metadata balancer in MDSMap
 3. MDS reads balancers from RADOS
 
