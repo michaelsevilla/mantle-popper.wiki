@@ -34,3 +34,5 @@ What is disable
 
 kernel client creates
 
+Should this be structured like modules for dynamically loading classes? Before I did this because I didn't want Lua to be a dependency... but now that Sage pulled them in we don't have to do that anymore.
+
