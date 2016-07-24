@@ -36,3 +36,5 @@ kernel client creates
 
 Should this be structured like modules for dynamically loading classes? Before I did this because I didn't want Lua to be a dependency... but now that Sage pulled them in we don't have to do that anymore.
 
+TRY: (1) get CPP flags added to -I of Dencoder (2) figure out how other libraries are added to dencoder (3) add Lua headers to global variables (4) use variables to print out what the headers are
+
