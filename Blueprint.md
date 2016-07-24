@@ -38,3 +38,27 @@ Should this be structured like modules for dynamically loading classes? Before I
 
 TRY: (1) get CPP flags added to -I of Dencoder (2) figure out how other libraries are added to dencoder (3) add Lua headers to global variables (4) use variables to print out what the headers are
 
+```
+  CXX      mds/libmds_la-MDSDaemon.lo
+  CXX      mds/libmds_la-MDSRank.lo
+  CXX      mds/libmds_la-Server.lo
+  CXX      mds/libmds_la-MDCache.lo
+  CXX      mds/libmds_la-Migrator.lo
+  CXX      mds/libmds_la-MDBalancer.lo
+  CXXLD    libmds.la
+  CXX      mds/ceph_dencoder-MDSDaemon.o
+  CXX      mds/ceph_dencoder-MDSRank.o
+  CXX      mds/ceph_dencoder-Server.o
+  CXX      mds/ceph_dencoder-MDCache.o
+  CXX      mds/ceph_dencoder-Migrator.o
+  CXX      mds/ceph_dencoder-MDBalancer.o
+mds/MDBalancer.cc:35:19: fatal error: lua.hpp: No such file or directory
+ #include <lua.hpp>
+                   ^
+compilation terminated.
+make[2]: *** [mds/ceph_dencoder-MDBalancer.o] Error 1
+make[2]: Leaving directory `/ceph/src'
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory `/ceph/src'
+make: *** [all] Error 2
+```
