@@ -2,9 +2,7 @@
 
 Goal: embed Lua in the MDS using the Lua src Sage linked in 
 
-## Changes I made
-
-Include Lua in the balancer module:
+1. Include Lua in the balancer module:
 
 ```diff
 diff --git a/src/mds/MDBalancer.cc b/src/mds/MDBalancer.cc
@@ -20,7 +18,7 @@ index 784263e..ad9dd28 100644
  using std::vector;
 ```
 
-Add headers and libs to MDS library:
+2. Add headers and libs to MDS library:
 
 ```diff
 diff --git a/src/mds/Makefile-server.am b/src/mds/Makefile-server.am
