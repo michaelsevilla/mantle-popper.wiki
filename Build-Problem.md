@@ -2,6 +2,30 @@
 
 Goal: embed Lua in the MDS using the Lua src Sage linked in 
 
+## Reproduce the problem
+
+Get code, launch container, go inside container:
+
+```bash
+$ git clone https://github.com/michaelsevilla/ceph.git mantle
+$ docker run -d -it \
+  --name ceph-dev \
+  -v `pwd`/mantle:/ceph\
+  --entrypoint=/bin/bash \
+  cephbuilder/ceph:jewel
+$ docker exec -it ceph-dev /bin/bash
+```
+
+Once inside the container:
+
+```bash
+$ git checkout -b mantle remotes/origin/mantle
+$ git submodule update --init --recursive
+$ ./autogen.sh; ./configure; make -j32
+```
+
+## Explanation of Code Changes
+
 1. Include Lua in the balancer module:
 
     ```diff
