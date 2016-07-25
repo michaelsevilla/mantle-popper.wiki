@@ -4,7 +4,7 @@ Goal: embed Lua in the MDS using the Lua src Sage linked in
 
 1. Include Lua in the balancer module:
 
-```diff
+    ```diff
 diff --git a/src/mds/MDBalancer.cc b/src/mds/MDBalancer.cc
 index 784263e..ad9dd28 100644
 --- a/src/mds/MDBalancer.cc
@@ -16,11 +16,11 @@ index 784263e..ad9dd28 100644
 +#include <lua.hpp>
  using std::map;
  using std::vector;
-```
+    ```
 
 2. Add headers and libs to MDS library:
 
-```diff
+    ```diff
 diff --git a/src/mds/Makefile-server.am b/src/mds/Makefile-server.am
 index 36031eb..33ada8f 100644
 --- a/src/mds/Makefile-server.am
@@ -35,7 +35,7 @@ index 36031eb..33ada8f 100644
  noinst_LTLIBRARIES += libmds.la
 
  noinst_HEADERS += \
-```
+    ```
 
 ## ERROR: Can't compile dencoder client library
 
@@ -107,7 +107,6 @@ Nothing looks like it explicitly compiles dencoder.
 ## SUCCESSFUL Solution: include Lua for all compile commands:
 
 ```diff
-git diff ../Makefile-env.am
 diff --git a/src/Makefile-env.am b/src/Makefile-env.am
 index 650f936..dccae8d 100644
 --- a/src/Makefile-env.am
