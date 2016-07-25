@@ -92,7 +92,9 @@ index 0cfd8bf..6e1c476 100644
  DENCODER_DEPS += $(LIBMDS_DEPS)
 ```
 
-Find high level command that compiles dencoder:
+Hmmm... it doesn't look like it is picking up the headers in the same way that a compiled library does. I need to figure out how to get the headers into a client module. I also tried adding these variables to a new `Makefile-env.am`. 
+
+I also checked for a high level command that compiles dencoder:
 
 ```bash
 msevilla@pl3:~/mantle/src/mds$ grep -i "dencoder" ../Makefile*.am
