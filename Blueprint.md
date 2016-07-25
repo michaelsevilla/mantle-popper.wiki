@@ -63,5 +63,11 @@ make[1]: Leaving directory `/ceph/src'
 make: *** [all] Error 2
 ```
 
-Need to find out how dencoder is called from the higher levels -- how do you pass in -I?
+Need to find out how dencoder is called from the higher levels -- how do you pass in -I? How do other programs pass in -I?
+
+```
+$DENCODER_DEPS is [libosdc.la libjournal.la -lcurl -lexpat libcls_version_client.la libcls_log_client.la libcls_refcount_client.la libcls_user_client.la libcls_timeindex_client.la libcls_statelog_client.la libcls_lock_client.la libcls_refcount_client.la libcls_replica_log_client.la libcls_rgw_client.la libcls_rbd_client.la libcls_user_client.la libcls_numops_client.la libcls_journal_client.la librbd_replay_types.la]
+$DENCODER_SOURCES is [mds/Capability.cc mds/MDSDaemon.cc mds/MDSRank.cc mds/Beacon.cc mds/locks.c mds/journal.cc mds/Server.cc mds/Mutation.cc mds/MDCache.cc mds/RecoveryQueue.cc mds/StrayManager.cc mds/Locker.cc mds/Migrator.cc mds/MDBalancer.cc mds/CDentry.cc mds/CDir.cc mds/CInode.cc mds/DamageTable.cc mds/LogEvent.cc mds/MDSTable.cc mds/InoTable.cc mds/JournalPointer.cc mds/MDSTableClient.cc mds/MDSTableServer.cc mds/SimpleLock.cc mds/ScrubStack.cc mds/SnapRealm.cc mds/SnapServer.cc mds/snap.cc mds/SessionMap.cc mds/MDSContext.cc mds/MDSAuthCaps.cc mds/MDLog.cc perfglue/disabled_heap_profiler.cc perfglue/disabled_stubs.cc rgw/rgw_dencoder.cc rgw/rgw_acl.cc rgw/rgw_basic_types.cc rgw/rgw_common.cc rgw/rgw_env.cc rgw/rgw_json_enc.cc rgw/rgw_keystone.cc]
+$DENCODER_CPPFLAGS is [-I../src/lua/src -DLUA_USE_LINUX ]
+```
 
