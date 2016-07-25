@@ -67,11 +67,11 @@ mv -f mds/.deps/ceph_dencoder-MDBalancer.Tpo mds/.deps/ceph_dencoder-MDBalancer.
 [... snip ...]
 ```
 
-That `g++` commands works if I include `-I lua/src/`.
+That `g++` commands works if I include `-Ilua/src/`.
 
-## FAILED Solutions: get dencoder to include `-I lua/src`
+## FAILED Solutions
 
-Try automake keywords to get dencoder to include `lua/src`:
+Try automake keywords to get dencoder to include `-Ilua/src`:
 
 ```diff
 diff --git a/src/mds/Makefile-client.am b/src/mds/Makefile-client.am
