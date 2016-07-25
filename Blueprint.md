@@ -62,3 +62,6 @@ make[1]: *** [all-recursive] Error 1
 make[1]: Leaving directory `/ceph/src'
 make: *** [all] Error 2
 ```
+
+Need to find out how dencoder is called from the higher levels -- how do you pass in -I?
+
