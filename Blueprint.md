@@ -66,6 +66,11 @@ It is implemented by passing a function that wraps the `dout` logging framework 
 
 References: [blog](http://gamedevgeek.com/tutorials/calling-c-functions-from-lua/), [StackOverflow](call c++ function from lua)
 
+### Testing
+./vstart -n -l
+
+./ceph mds set allow_multimds true --yes-i-really-mean-it; ./ceph mds set max_mds 5; for i in a b c; do ./ceph --admin-daemon out/mds.$i.asok config set debug_ms 0; ./ceph --admin-daemon out/mds.$i.asok config set debug_mds_balancer 20; done
+
 ## Notes
 
 testing
