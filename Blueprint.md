@@ -28,6 +28,20 @@ There are 4 components:
 2. version of metadata balancer in MDSMap
 3. MDS reads balancers from RADOS
 
+## References
+
+### Iterating Over Tables Returned by Lua
+
+Iterating through tables returned by Lua is done through the stack. A dummy value is pushed onto the stack and the next iterator replaces the top of the stack with a (k, v) pair. After reading each value remove it but keep the key for the next call to `lua_next`. 
+
+Reference: [[Stack Overflow](https://eliasdaler.wordpress.com/2016/02/16/using-lua-with-c-iterating-over-lua-tables/)]
+
+
+
+
+
+## Notes
+
 testing
 
 What is disable
