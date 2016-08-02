@@ -86,6 +86,7 @@ It is implemented by passing a function that wraps the `dout` logging framework 
 
 References: [blog](http://gamedevgeek.com/tutorials/calling-c-functions-from-lua/), [StackOverflow](call c++ function from lua)
 
+
 ### Testing
 ./vstart -n -l
 
