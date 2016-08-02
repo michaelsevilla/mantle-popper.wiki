@@ -50,13 +50,13 @@ Mantle Components:
 
 #### Exposing Metrics to Lua
 
-Metrics are exposed directly to the Lua code as global variables instead of using a well-defined function signature. This is in contrast to cls in the OSDs, which has well-defined arguments (e.g., input/output bufferlists). Exposing the metrics directly makes it easier to add new metrics without having to change the API on the Lua side. There is a global "metrics" table, where each key is an MDS (e.g., MDS0) and each value is a dictionary of metrics and their values. The Lua code can grab metrics using something like this:
+Metrics are exposed directly to the Lua code as global variables instead of using a well-defined function signature. There is a global "metrics" table, where each key is an MDS (e.g., MDS0) and each value is a dictionary of metrics and their values. The Lua code can grab metrics using something like this:
 
 ```bash
 metrics["MDS2"]["queue_len"]
 ```
 
-We want the API to grow and shrink as we explore which metrics matter. The downside of this approach is that the person programming Lua balancer policies has to look at the Ceph source code to see which metrics are exposed. We figure that the Mantle developer will be in touch with MDS internals anyways.
+This is in contrast to cls-lua in the OSDs, which has well-defined arguments (e.g., input/output bufferlists). Exposing the metrics directly makes it easier to add new metrics without having to change the API on the Lua side; we want the API to grow and shrink as we explore which metrics matter. The downside of this approach is that the person programming Lua balancer policies has to look at the Ceph source code to see which metrics are exposed. We figure that the Mantle developer will be in touch with MDS internals anyways.
 
 #### Compile/Execute the Balancer
 
