@@ -2,11 +2,13 @@
 
 ## Summary
 
-CephFS can migrate directories to balance metadata load. The policies for when, where, and how much to migrate are hard coded into the metadata balancing module. Mantle is a programmable metadata balancer built into the MDS. The idea is to protect the mechanisms for balancing load (migration, replication, fragmentation) but stub out the balancing policies using Lua.
+Multiple, active MDSs can migrate directories to balance metadata load. The policies for when, where, and how much to migrate are hard coded into the metadata balancing module. Mantle is a programmable metadata balancer built into the MDS. The idea is to protect the mechanisms for balancing load (migration, replication, fragmentation) but stub out the balancing policies using Lua.
+
+Supercomputing '15 Paper: http://sc15.supercomputing.org/schedule/event_detail-evid=pap168.html
 
 ## Owners
 
-- Michael Sevilla (mikesevilla3@gmail.com)
+- Michael Sevilla (UC Santa Cruz, mikesevilla3@gmail.com)
 - Name
 - Name
 
@@ -18,40 +20,57 @@ CephFS can migrate directories to balance metadata load. The policies for when, 
 
 ## Current Status
 
-Sits alongside the current implementation and it's enabled with a string in `ceph.conf`. There is a branch that has Mantle re-based on jewel called [cls-lua-mantle-jewel](https://github.com/michaelsevilla/ceph/tree/cls-lua-mantle-jewel).
+Uses Lua fork from https://github.com/ceph/ceph/pull/7338. Sits alongside the current balancer implementation and it's enabled with a string in `ceph.conf`. 
+
+Questions:
+
+- Do we want to be able to dynimcally load C++ balancers (like cls)?
+
+- How do I test this?
+
+- What security features (similar to whitelisting cls classes) do we need?
+
+- This is implemented in automake -- is cmake required?
+
+- How do I do the documentation? Quickstart guide?
 
 ## Detailed Description
 
-There are 4 components:
+Mantle Components:
 
-1. add hooks into MDS: push back and forth by `pushnumber` into a dictionary
-2. version of metadata balancer in MDSMap
-3. MDS reads balancers from RADOS
+1. mantle: write balancer policies in Lua
 
-## Implementation Details
+2. mantle: store balancer version in MDSMap; add ceph cli command
 
-### Expose Metrics to Lua Balancer
+3. mantle: store balancers in RADOS
 
-Push arguments on a table rather than using a well-defined function signature. This lets the metric types grow and shrink without changing the API on the Lua side. This is in contrast to cls in the OSDs, which has well-defined input/output bufferlists.
+4. mds: expose instantaneous cpu utilization as a metric
 
-For Mantle we'd like the API to grow and shrink as we explore which metrics matter. The downside of this approach is that the Lua side must be aware of what metrics the C++ side is exposing. But we figure that the Mantle developer will be in touch with MDS internals anyways.
+### Write Balancer Policies in Lua
 
-On the Lua side, we expose the metrics as a table inside a table. The Lua code can index into this table to get any metric. Pushing 
+#### Exposing Metrics to Lua
 
+Metrics are exposed directly to the Lua code as global variables instead of using a well-defined function signature. This is in contrast to cls in the OSDs, which has well-defined arguments (e.g., input/output bufferlists). Exposing the metrics directly makes it easier to add new metrics without having to change the API on the Lua side. There is a global "metrics" table, where each key is an MDS (e.g., MDS0) and each value is a dictionary of metrics and their values. The Lua code can grab metrics using something like this:
 
-### Compile/Execute the Balancer
+```bash
+metrics["MDS2"]["queue_len"]
+```
 
-Here we use pcall instead of call because we want to handle (via ignoring) potential errors here. We do not want the error propogating up the call chain. The cls Lua class wants to handle the error itself because it must fail gracefully from error. For Mantle, we don't care if a Lua error crashes our balancer; we just won't use it and fall back to the default balancer.
+We want the API to grow and shrink as we explore which metrics matter. The downside of this approach is that the person programming Lua balancer policies has to look at the Ceph source code to see which metrics are exposed. We figure that the Mantle developer will be in touch with MDS internals anyways.
 
-Also, the performance improvement of using lua_call over lua_pcall would not be leveraged here because the balancer is invoked every 10 seconds (default). We'll take the pretty error handling features of pcall.
+#### Compile/Execute the Balancer
+
+Here we use `lua_pcall` instead of `lua_call` because we want to handle potential errors in MDBalancer. We do not want the error propagating up the call chain. The cls Lua class wants to handle the error itself because it must fail gracefully. For Mantle, we don't care if a Lua error crashes our balancer -- in that case, we'll fall back to the original balancer.
+
+The performance improvement of using `lua_call` over `lua_pcall` would not be leveraged here because the balancer is invoked every 10 seconds by default. 
 
 References: [Stack Overflow 1](http://stackoverflow.com/questions/16691486/how-to-decide-using-lua-call-or-lua-pcall) and [Stack Overflow 2](http://stackoverflow.com/questions/16642073/whats-the-difference-behind-normal-function-call-and-pcall)
 
-### Parsing Lua Response
+#### Returning Policy Decision to C++
 
-We force the Lua policy engine to return an array of values, corresponding to the amount of load to send to each MDS. We do not allow the MDS to return a table of MDSs and metrics because we want the decision to be completely made on the on Lua side.
+We force the Lua policy engine to return a table of values, corresponding to the amount of load to send to each MDS. We do not allow the MDS to return a table of MDSs and metrics because we want the decision to be completely made on the Lua side.
 
-Iterating through tables returned by Lua is done through the stack. A dummy value is pushed onto the stack and the next iterator replaces the top of the stack with a (k, v) pair. After reading each value remove it but keep the key for the next call to `lua_next`. 
+Iterating through tables returned by Lua is done through the stack. In Lua jargon: a dummy value is pushed onto the stack and the next iterator replaces the top of the stack with a (k, v) pair. After reading each value, pop that value but keep the key for the next call to `lua_next`. 
 
 Reference: [blog](https://eliasdaler.wordpress.com/2016/02/16/using-lua-with-c-iterating-over-lua-tables/)
 
@@ -71,17 +90,5 @@ References: [blog](http://gamedevgeek.com/tutorials/calling-c-functions-from-lua
 ./vstart -n -l
 
 ./ceph mds set allow_multimds true --yes-i-really-mean-it; ./ceph mds set max_mds 5; for i in a b c; do ./ceph --admin-daemon out/mds.$i.asok config set debug_ms 0; ./ceph --admin-daemon out/mds.$i.asok config set debug_mds_balancer 20; done
-
-## Notes
-
-testing
-
-What is disable
-
-kernel client creates
-
-Should this be structured like modules for dynamically loading classes? Before I did this because I didn't want Lua to be a dependency... but now that Sage pulled them in we don't have to do that anymore.
-
-cmake or automake?
 
 ### TODO: write guide for adding metrics
