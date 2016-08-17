@@ -90,6 +90,19 @@ References: [blog](http://gamedevgeek.com/tutorials/calling-c-functions-from-lua
 ### Testing
 ./vstart -n -l
 
-./ceph mds set allow_multimds true --yes-i-really-mean-it; ./ceph mds set max_mds 5; for i in a b c; do ./ceph --admin-daemon out/mds.$i.asok config set debug_ms 0; ./ceph --admin-daemon out/mds.$i.asok config set debug_mds_balancer 20; done
+./ceph mds set allow_multimds true --yes-i-really-mean-it; ./ceph mds set max_mds 5; for i in a b c; do ./ceph --admin-daemon out/mds.$i.asok config set debug_ms 0; ./ceph --admin-daemon out/mds.$i.asok config set debug_mds_balancer 5; done
+
+```lua
+metrics = {"auth.meta_load", "all.meta_load", "req_rate", "queue_len", "cpu_load_avg"}
+for i=0, #mds do
+  s = "MDS"..i..": < "
+  for j=1, #metrics do
+    s = s..metrics[j].."="..mds[i][metrics[j]].." "
+  end
+  BAL_LOG(0, s..">")
+end
+
+return {3, 4, 5}
+```
 
 ### TODO: write guide for adding metrics
