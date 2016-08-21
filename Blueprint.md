@@ -4,6 +4,10 @@
 
 Multiple, active MDSs can migrate directories to balance metadata load. The policies for when, where, and how much to migrate are hard coded into the metadata balancing module. Mantle is a programmable metadata balancer built into the MDS. The idea is to protect the mechanisms for balancing load (migration, replication, fragmentation) but stub out the balancing policies using Lua.
 
+In contrast to the Supercomputing paper, we do **not** provide a "when, where, and how much" API. Our balancers are structured this way but for simplicity we do not restrict the user. The only requirements are:
+
+1. return a `targets` table, where each index is the amount of load to send to each MDS\
+
 Supercomputing '15 Paper: http://sc15.supercomputing.org/schedule/event_detail-evid=pap168.html
 
 ## Owners
@@ -40,11 +44,9 @@ Mantle Components:
 
 1. mantle: write balancer policies in Lua
 
-2. mantle: store balancer version in MDSMap; add ceph cli command
+2. mantle: store balancer in RADOS, version in MDSMap
 
-3. mantle: store balancers in RADOS
-
-4. mds: expose instantaneous cpu utilization as a metric
+2. mds: expose instantaneous cpu utilization as a metric
 
 ### Write Balancer Policies in Lua
 
