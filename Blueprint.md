@@ -112,3 +112,9 @@ return {3, 4, 5}
 ```
 
 ### TODO: write guide for adding metrics
+
+### TOOD: rebase on top of new cls-lua
+
+### TODO: test multi-node container deployment
+
+### TODO: write unit-tests
