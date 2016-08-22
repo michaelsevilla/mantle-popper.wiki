@@ -36,7 +36,7 @@ After that you should be able to do everything from the `vstart_runner.py` scrip
 sudo su root
 cd /home/msevilla/mantle/src
 OSD=3 MON=1 MDS=2 ./vstart.sh -n
-PYTHONPATH=/home/msevilla/teuthology/:/home/msevilla/ceph-qa-suite/ python /home/msevilla/ceph-qa-suite/tasks/cephfs/vstart_runner.py 
+PYTHONPATH=/home/msevilla/teuthology/:/home/msevilla/ceph-qa-suite/ python /home/msevilla/ceph-qa-suite/tasks/cephfs/vstart_runner.py tasks.cephfs.test_full
 ```
 
 - Script invalid Lua or does not return array
