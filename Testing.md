@@ -39,6 +39,11 @@ OSD=3 MON=1 MDS=2 ./vstart.sh -n
 PYTHONPATH=/home/msevilla/teuthology/:/home/msevilla/ceph-qa-suite/ python /home/msevilla/ceph-qa-suite/tasks/cephfs/vstart_runner.py tasks.cephfs.test_full
 ```
 
+I did NOT test:
+- invalid balancer log
+- loading lua state
+- loading lua string
+
 - Script invalid Lua or does not return array
 - Script not in RADOS
 - Script not set ("")
