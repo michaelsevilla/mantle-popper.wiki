@@ -9,6 +9,8 @@ We use the [ceph-qa-suite](https://github.com/ceph/ceph-qa-suite). First, make s
     mkdir virtualenv
     virtualenv virtualenv
     source virtualenv/bin/activate
+    pip install -U setuptools
+    apt-get update -y; apt-get install -y libffi-dev
     pip install gevent paramiko cryptography cffi pyaml configobj requests netaddr pexpect 
     pip install -U cffi
     ```
